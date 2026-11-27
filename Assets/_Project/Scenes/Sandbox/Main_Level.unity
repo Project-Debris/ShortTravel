@@ -1071,8 +1071,9 @@ MonoBehaviour:
   lookHoldTime: 0.4
   lookUpDistance: 3
   lookDownDistance: 3
-  roomBlendTime: 1
+  roomBlendTime: 0.95
   roomFollowTime: 4
+  teleportDistance: 5
 --- !u!1001 &781042860
 PrefabInstance:
   m_ObjectHideFlags: 0
