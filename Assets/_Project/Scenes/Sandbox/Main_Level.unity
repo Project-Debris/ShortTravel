@@ -1073,7 +1073,6 @@ MonoBehaviour:
   lookDownDistance: 3
   roomBlendTime: 0.95
   roomFollowTime: 4
-  teleportDistance: 5
 --- !u!1001 &781042860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4853,6 +4852,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5341068624141408576, guid: 2997ded8d947cea4fa94fcc7b4410246, type: 3}
+      propertyPath: playerStartsInside
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6501597524224771756, guid: 2997ded8d947cea4fa94fcc7b4410246, type: 3}
       propertyPath: m_Name
       value: Room_03
@@ -6723,6 +6726,14 @@ PrefabInstance:
       propertyPath: pinSpeed
       value: 30
       objectReference: {fileID: 0}
+    - target: {fileID: 3248247842823767959, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2500396825387616513, guid: a6eb9019b8c5c324cae1719f46492a3e, type: 3}
+    - target: {fileID: 3248247842823767959, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3426681954777035660, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: pinSpeed
       value: 30
@@ -6770,6 +6781,22 @@ PrefabInstance:
     - target: {fileID: 4277511626649977987, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516273593584975326, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516273593584975326, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_FlipY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4516273593584975326, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 2500396825387616513, guid: a6eb9019b8c5c324cae1719f46492a3e, type: 3}
+    - target: {fileID: 8337444281162332476, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
