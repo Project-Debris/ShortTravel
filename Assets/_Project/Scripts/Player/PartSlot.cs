@@ -9,7 +9,7 @@ public class PartSlot : MonoBehaviour
 
     [Header("핀 파츠")]
     [SerializeField] private PlayerProjectile pinPrefab;
-    [SerializeField] private float pinSpeed = 10f;
+    [SerializeField] private float pinSpeed = 30.0f;
     [SerializeField] private int pinDamage = 10;
 
     private PlayerAttack playerAttack;

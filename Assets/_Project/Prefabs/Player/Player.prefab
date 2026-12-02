@@ -427,7 +427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PinLauncher
   pinPrefab: {fileID: 0}
-  pinSpeed: 10
+  pinSpeed: 30
   pinDamage: 10
   firePoint: {fileID: 0}
 --- !u!114 &631851191410060206
