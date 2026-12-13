@@ -1,15 +1,36 @@
+using System;
 using UnityEngine;
 
 public class Respawn : MonoBehaviour
 {
-    public Vector3 spawnPosition;
+    [Header("컴포넌트")]
+    [SerializeField] private CameraController cameraController;
+    [SerializeField] private Room[] rooms;
+    [Header("리스폰 지점")]
+    [SerializeField] public Transform respawnPoint;
+    [SerializeField] public int respawnRoomID;
+
+    
+
+
     public void RespawnPlayer()
     {
-        transform.position = spawnPosition;
+        transform.position = respawnPoint.position;
+        
+        
+        if (rooms.Length != 0)
+        {
+            Room.Current.Exit();
+            rooms[respawnRoomID].Enter();
+            cameraController.SnapToTarget();
+            rooms[respawnRoomID].RespawnEnemies();
+        }
+            
     }
 
-    public void SetSpawnPoint(Vector3 newSpawnPoint)
+    public void SetSpawnPoint(SpawnPoint spawnPoint)
     {
-        spawnPosition = newSpawnPoint;
+        respawnPoint = spawnPoint.transform;
+        respawnRoomID = spawnPoint.roomID;
     }
 }
