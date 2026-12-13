@@ -7,8 +7,7 @@ public class PlayerDeath : MonoBehaviour
     private Respawn respawn;
     private RepairItemManager repairItemManager;
     private PartSlot partSlot;
-    [SerializeField]
-    private Room respawnRoom;
+    
     private void Awake()
     {
         playerHealth = GetComponent<Health>();
@@ -35,9 +34,5 @@ public class PlayerDeath : MonoBehaviour
         playerHealth.Revive();
         partSlot.RemovePart();
         repairItemManager.AddMaxItems();
-        if (respawnRoom)
-        {
-            respawnRoom.RespawnEnemies();
-        }
     }
 }

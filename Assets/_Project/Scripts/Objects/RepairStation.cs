@@ -8,7 +8,7 @@ public class RepairStation : MonoBehaviour
     public Health health;
     public RepairItemManager repairItemManager;
     public Respawn respawn;
-    public Transform returnMarker;
+    public SpawnPoint spawnPoint;//자식에 둔 스폰포인트 넣기
 
     [Header("정비장치 ID")]
     public string stationID;
@@ -45,10 +45,8 @@ public class RepairStation : MonoBehaviour
     {
         health.HealToMax();
 
-        if (returnMarker != null)
-        {
-            respawn.SetSpawnPoint(returnMarker.position);
-        }
+        respawn.SetSpawnPoint(spawnPoint);
+        
 
         if (!RepairStationState.IsUsed(stationID))//첫번째 사용시에는 수리아이템 줌
         {
