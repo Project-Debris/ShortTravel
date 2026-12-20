@@ -394,6 +394,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e15d619a3a4ab5c42ba8abb6ef9e357c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartSlot
+  testPart: 0
+  testUses: 4
   pinPrefab: {fileID: -4928000704599195127, guid: 28af60a62cbf6e54c942650a2f7b2c87, type: 3}
   pinSpeed: 10
   pinDamage: 10
@@ -442,7 +444,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c188901db90d273408b5d9192a20dd51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Respawn
-  spawnPosition: {x: 5.5, y: -45, z: 0}
+  cameraController: {fileID: 0}
+  rooms: []
+  respawnPoint: {fileID: 0}
+  respawnRoomID: 0
 --- !u!114 &-5948088843596716577
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,7 +460,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1463d71c2fdc664479487ea9800ae3aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
-  respawnRoom: {fileID: 0}
 --- !u!1 &5563618802057494804
 GameObject:
   m_ObjectHideFlags: 0

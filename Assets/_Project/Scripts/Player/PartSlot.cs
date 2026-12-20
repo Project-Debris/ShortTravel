@@ -6,37 +6,57 @@ public class PartSlot : MonoBehaviour
 {
     public PartType CurrentPart { get; private set; }
     public int RemainingUses { get; private set; }
+    [SerializeField] private PartType testPart = PartType.None;
+    [SerializeField] private int testUses = 4;
 
-    [Header("핀 파츠")]
     [SerializeField] private PlayerProjectile pinPrefab;
     [SerializeField] private float pinSpeed = 30.0f;
     [SerializeField] private int pinDamage = 10;
 
-    private PlayerAttack playerAttack;
-    private PlayerHit playerHit;
+    private PlayerAttack attack;
+    private PlayerHit hit;
     private Repair repair;
-    private PartStealer partStealer;
+    private PartStealer stealer;
     private Health health;
-    private SpriteRenderer spriteRenderer;
-    private PlayerInputActions inputActions;
+    private SpriteRenderer sprite;
+    private DischargeProbe probe;
+    private PlayerInputActions input;
 
     private void Awake()
     {
-        playerAttack = GetComponent<PlayerAttack>();
-        playerHit = GetComponent<PlayerHit>();
+        probe = GetComponent<DischargeProbe>();
+        if (probe != null) probe.Discharged += ConsumeUse;
+        attack = GetComponent<PlayerAttack>();
+        hit = GetComponent<PlayerHit>();
         repair = GetComponent<Repair>();
-        partStealer = GetComponent<PartStealer>();
+        stealer = GetComponent<PartStealer>();
         health = GetComponent<Health>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        inputActions = new PlayerInputActions();
+        sprite = GetComponent<SpriteRenderer>();
+        input = new PlayerInputActions();
     }
 
-    private void OnEnable() => inputActions.Player.Enable();
-    private void OnDisable() => inputActions.Player.Disable();
+    private void Start()
+    {
+        if (testPart != PartType.None) Equip(testPart, testUses);
+    }
+
+    private void OnEnable() => input.Player.Enable();
+    private void OnDisable() => input.Player.Disable();
+
+    private void OnDestroy()
+    {
+        if (probe != null) probe.Discharged -= ConsumeUse;
+        input?.Dispose();
+    }
 
     private void Update()
     {
-        if (inputActions.Player.PartAttack.WasPressedThisFrame() && CanUsePart())
+        if (probe != null && probe.Current == DischargeProbe.Phase.Windup && (hit.IsStunned || health.IsDead))
+            probe.Cancel();
+
+        if (CurrentPart == PartType.None || RemainingUses <= 0) return;
+
+        if (input.Player.PartAttack.WasPressedThisFrame() && CanUsePart())
             UsePart();
     }
 
@@ -44,18 +64,15 @@ public class PartSlot : MonoBehaviour
     {
         CurrentPart = part;
         RemainingUses = maxUses;
-        Debug.Log($"{part} 장착 ({maxUses}회)");
     }
 
     private bool CanUsePart()
     {
-        return CurrentPart != PartType.None
-            && RemainingUses > 0
-            && !health.IsDead
-            && !playerAttack.IsAttacking
-            && !playerHit.IsStunned
+        return !health.IsDead
+            && !attack.IsAttacking
+            && !hit.IsStunned
             && !repair.IsRepairing
-            && (partStealer == null || !partStealer.IsHolding);
+            && (stealer == null || !stealer.IsHolding);
     }
 
     private void UsePart()
@@ -64,30 +81,29 @@ public class PartSlot : MonoBehaviour
         {
             case PartType.Pin:
                 PlayerProjectile pin = Instantiate(pinPrefab, transform.position, Quaternion.identity);
-                pin.Initialize(GetFacingDirection(), pinSpeed, pinDamage);
+                pin.Initialize(Facing, pinSpeed, pinDamage);
                 break;
 
+            case PartType.Discharge:
+                if (probe != null) probe.TryFire(Facing);
+                return;
+
             default:
-                Debug.Log($"{CurrentPart} 사용 불가");
                 return;
         }
 
-        RemainingUses--;
-        Debug.Log($"{CurrentPart} 사용 (남은 횟수 {RemainingUses})");
-
-        if (RemainingUses <= 0)
-        {
-            Debug.Log($"{CurrentPart} 파츠 소진");
-            CurrentPart = PartType.None;
-        }
+        ConsumeUse();
     }
 
-    private Vector2 GetFacingDirection()
+    private void ConsumeUse()
     {
-        return spriteRenderer.flipX ? Vector2.left : Vector2.right;
+        if (RemainingUses <= 0) return;
+
+        if (--RemainingUses == 0) RemovePart();
     }
 
-    //추가
+    private Vector2 Facing => sprite.flipX ? Vector2.left : Vector2.right;
+
     public void RemovePart()
     {
         RemainingUses = 0;
