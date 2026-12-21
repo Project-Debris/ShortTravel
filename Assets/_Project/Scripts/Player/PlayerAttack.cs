@@ -26,6 +26,7 @@ public class PlayerAttack : MonoBehaviour
     // 공격 범위 크기(기본 값)
     [SerializeField] private Vector2 attackSize = new Vector2(1.2f, 1.2f);
     [SerializeField] private LayerMask enemyLayer;
+    [SerializeField] private LayerMask hittableLayer;
 
     [Header("플레이어 공격 상태")]
     private bool isAttacking = false;
@@ -116,8 +117,8 @@ public class PlayerAttack : MonoBehaviour
         {
             Vector2 attackCenter = (Vector2)transform.position + new Vector2(attackOffset.x * currentAttackDir, attackOffset.y);
 
-            // 범위 내 히트된 enemy
-            Collider2D[] hits = Physics2D.OverlapBoxAll(attackCenter, attackSize, 0f, enemyLayer);
+            // 범위 내 히트된 enemy 및 IHittable
+            Collider2D[] hits = Physics2D.OverlapBoxAll(attackCenter, attackSize, 0f, enemyLayer | hittableLayer);
             foreach (Collider2D hit in hits)
             {
                 if (!hitTargets.Contains(hit))
@@ -128,6 +129,10 @@ public class PlayerAttack : MonoBehaviour
                     {
                         Vector2 attackDirection = GetFacingDirection() == 1 ? Vector2.right : Vector2.left;
                         enemyHit.TakeHit(attackDamage, attackDirection, knockbackForce);//수정
+                    }
+                    else if (hit.TryGetComponent<IHittable>(out var hittable))
+                    {
+                        hittable.OnHit(AttackSource.Melee);
                     }
                 }
             }
