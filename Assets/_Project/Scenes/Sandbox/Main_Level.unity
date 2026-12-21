@@ -980,6 +980,63 @@ MonoBehaviour:
     y: -6
     width: 17
     height: 12
+--- !u!1001 &461770559
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 42.036278
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -26.260174
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679269583904454564, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4269067813083873782, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
+      propertyPath: m_Name
+      value: WeakWall
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 296cf525c84ec4c40a86e9cdd3e6a54c, type: 3}
 --- !u!1001 &494343476
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1297,7 +1354,7 @@ Transform:
   m_GameObject: {fileID: 570383116}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.600006, y: -42.800003, z: -10}
+  m_LocalPosition: {x: 70.630005, y: -43.62, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6202,14 +6259,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HitButton
   puzzleId: 
-  cover: {fileID: 0}
+  cover: {fileID: 2109897829}
+  blocksPin: 0
   idleColor: {r: 1, g: 0, b: 0, a: 1}
   pressedColor: {r: 0, g: 1, b: 0, a: 1}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.1
   onPressed:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1894414464}
+        m_TargetAssemblyTypeName: LockedDoor, Assembly-CSharp
+        m_MethodName: Open
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!61 &1125069996
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7428,7 +7498,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2020979210452689956, guid: 69c6f7ee0e9e72748a9d2280f273f163, type: 3}
       propertyPath: playerStartsInside
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2020979210452689956, guid: 69c6f7ee0e9e72748a9d2280f273f163, type: 3}
       propertyPath: enemySpawns.Array.size
@@ -8401,11 +8471,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.5
+      value: 70.44
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -44
+      value: -44.819996
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8727,7 +8797,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b87379af3bb883f4ca1e3fb54e4280a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoor
-  openColor: {r: 1, g: 0.8000001, b: 0, a: 0.043137256}
+  openHeight: 10
+  openDuration: 2
 --- !u!61 &1894414465
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -9138,7 +9209,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 80281212142313031, guid: 38eac3e5d4be7af4d88de46ec5dcf73f, type: 3}
       propertyPath: playerStartsInside
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3317427473731038099, guid: 38eac3e5d4be7af4d88de46ec5dcf73f, type: 3}
       propertyPath: m_Layer
@@ -9225,8 +9296,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
   puzzleId: 
+  blocksPin: 0
   meleeHitsToBreak: 3
-  pinHitsToBreak: 0
+  pinHitsToBreak: 3
   damagedColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.08
@@ -9389,3 +9461,4 @@ SceneRoots:
   - {fileID: 1894414468}
   - {fileID: 2109897833}
   - {fileID: 1125069999}
+  - {fileID: 461770559}
