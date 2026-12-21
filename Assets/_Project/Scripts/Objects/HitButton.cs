@@ -8,6 +8,10 @@ public class HitButton : MonoBehaviour, IHittable
     [SerializeField] private string puzzleId;
     [SerializeField] private Breakable cover;
 
+    [Header("핀 충돌 설정")]
+    [SerializeField] private bool blocksPin = true;
+    public bool BlocksPin => blocksPin;
+
     [Header("표시")]
     [SerializeField] private Color idleColor = Color.red;
     [SerializeField] private Color pressedColor = Color.green;

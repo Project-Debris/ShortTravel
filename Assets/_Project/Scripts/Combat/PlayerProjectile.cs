@@ -47,5 +47,12 @@ public class PlayerProjectile : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        else if (collision.gameObject.layer == LayerMask.NameToLayer("Hittable"))
+        {
+            if (!collision.TryGetComponent<IHittable>(out var hittable) || hittable.BlocksPin)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 }

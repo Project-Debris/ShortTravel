@@ -6,6 +6,8 @@ public enum AttackSource { Melee, PlayerPin, EnemyPin }
 // 공격 종류별 반응은 각 대상이 정한다.
 public interface IHittable
 {
+    // true면 맞은 핀 파괴, false면 핀 관통
+    bool BlocksPin { get; }
     void OnHit(AttackSource source);
 }
 

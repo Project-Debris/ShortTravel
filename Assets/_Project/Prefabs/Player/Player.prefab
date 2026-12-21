@@ -322,6 +322,9 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 128
+  hittableLayer:
+    serializedVersion: 2
+    m_Bits: 32768
 --- !u!114 &-1436819519499409653
 MonoBehaviour:
   m_ObjectHideFlags: 0
