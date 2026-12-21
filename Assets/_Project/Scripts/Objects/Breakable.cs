@@ -10,6 +10,10 @@ public class Breakable : MonoBehaviour, IHittable
     [Tooltip("방 안에서 고유한 ID. 비우면 방 재진입 시 다시 생긴다")]
     [SerializeField] private string puzzleId;
 
+    [Header("핀 충돌 설정")]
+    [SerializeField] private bool blocksPin = true;
+    public bool BlocksPin => blocksPin;
+
     [Header("파괴 타수 (0 = 해당 공격에 면역)")]
     [SerializeField] private int meleeHitsToBreak = 3;
     [SerializeField] private int pinHitsToBreak = 0;
