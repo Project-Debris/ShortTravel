@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6591450485847082851}
   - component: {fileID: 4863497683863245244}
   - component: {fileID: 3728549164643903614}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: WeakWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
