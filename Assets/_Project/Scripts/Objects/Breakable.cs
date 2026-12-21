@@ -1,9 +1,5 @@
 using UnityEngine;
 
-// 약한 벽·유리 커버 공용. 공격 종류별 필요 타수를 채우면 부서지고, 부서진 상태는 PuzzleState로 유지된다.
-//   약한 벽 : 근접 3 / 핀 0(면역). Ground 레이어 → 핀은 기존 코드대로 벽에서 사라짐
-//   유리    : 근접 3 / 핀 1.  Default 레이어 → 핀이 유리를 깨고 그대로 날아감
-// 핀은 핀 스크립트를 건드리지 않고 OnTriggerEnter2D로 감지한다.
 [RequireComponent(typeof(Collider2D), typeof(SpriteRenderer))]
 public class Breakable : MonoBehaviour, IHittable
 {
@@ -78,7 +74,6 @@ public class Breakable : MonoBehaviour, IHittable
         gameObject.SetActive(false);
     }
 
-    // 남은 타수를 색으로 보여준다: 많이 맞을수록 damagedColor에 가까워짐
     private void ApplyDamageColor()
     {
         float damage = Mathf.Max(Ratio(meleeHits, meleeHitsToBreak), Ratio(pinHits, pinHitsToBreak));
