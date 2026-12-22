@@ -29,6 +29,7 @@ public class RailMover
     public Vector2 Position { get; private set; }
     public float VelocityX { get; private set; }
     public bool IsMoving => leg != Leg.None;
+    public bool IsDashing => leg == Leg.Dash; // 목표 높이에서 목표 X로 향하는 공격 돌진 (보스 접촉 피해)
     public Vector2 Target { get; private set; }
 
     public Vector2 Init(RailNetwork network, Vector2 start)
