@@ -10,6 +10,9 @@ public class ElevatorPlatform : MonoBehaviour
     [Header("고유 식별자")]
     [SerializeField] private string puzzleId;
 
+    [Header("초기 위치 설정")]
+    [SerializeField] private bool startAtBottom = false;
+
     [Header("이동 지점 설정")]
     [SerializeField] private Transform topPoint;
     [SerializeField] private Transform bottomPoint;
@@ -120,7 +123,7 @@ public class ElevatorPlatform : MonoBehaviour
     {
         if (moveCoroutine != null) StopCoroutine(moveCoroutine);
 
-        bool isAtBottom = ElevatorState.TryGetAtBottom(puzzleId, out bool saved) && saved;
+        bool isAtBottom = ElevatorState.TryGetAtBottom(puzzleId, out bool saved) ? saved : startAtBottom;
 
         if (isAtBottom && bottomPoint != null)
         {

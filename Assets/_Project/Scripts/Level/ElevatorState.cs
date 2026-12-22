@@ -9,8 +9,8 @@ public static class ElevatorState
     {
         if (string.IsNullOrEmpty(id))
         {
-            isAtBottom = false;
-            return false;
+            isAtBottom = true;
+            return true;
         }
         return atBottomById.TryGetValue(id, out isAtBottom);
     }
