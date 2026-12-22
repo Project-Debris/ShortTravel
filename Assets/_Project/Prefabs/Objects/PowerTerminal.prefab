@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 946760910738333311}
   - component: {fileID: 6513925043760180415}
   - component: {fileID: 4033775827551158872}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: PowerTerminal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
