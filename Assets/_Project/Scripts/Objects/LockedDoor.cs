@@ -9,11 +9,12 @@ public class LockedDoor : MonoBehaviour
     [SerializeField] private float openHeight = 3f;
     [Tooltip("다 올라가는 데 걸리는 시간")]
     [SerializeField] private float openDuration = 0.5f;
+    [Tooltip("열린 채로 시작 (보스방 문: 전투 시작 시 Close)")]
+    [SerializeField] private bool startOpen;
 
-    private Collider2D doorCollider;
-    private SpriteRenderer spriteRenderer;
     private Vector3 closedPosition;
     private int awakeFrame;
+    private Coroutine slide;
 
 
     public bool IsOpen { get; private set; }
@@ -22,6 +23,12 @@ public class LockedDoor : MonoBehaviour
     {
         closedPosition = transform.position;
         awakeFrame = Time.frameCount;
+
+        if (startOpen)
+        {
+            IsOpen = true;
+            transform.position = OpenPosition;
+        }
     }
 
     public void Open()
@@ -30,33 +37,39 @@ public class LockedDoor : MonoBehaviour
         IsOpen = true;
 
         bool restoring = Time.frameCount - awakeFrame <= 1;
+        SlideTo(OpenPosition, restoring);
+    }
 
-        if (restoring || openDuration <= 0f)
-        {
-            transform.position = OpenPosition;
-    
-        }
-        else
-        {
-            StartCoroutine(SlideOpen());
-        }
+    public void Close()
+    {
+        if (!IsOpen) return;
+        IsOpen = false;
+        SlideTo(closedPosition, false);
     }
 
     private Vector3 OpenPosition => closedPosition + Vector3.up * openHeight;
 
-    private IEnumerator SlideOpen()
+    private void SlideTo(Vector3 to, bool instant)
+    {
+        if (slide != null) StopCoroutine(slide);
+        slide = null;
+
+        if (instant || openDuration <= 0f) transform.position = to;
+        else slide = StartCoroutine(Slide(transform.position, to));
+    }
+
+    private IEnumerator Slide(Vector3 from, Vector3 to)
     {
         float t = 0f;
         while (t < openDuration)
         {
             t += Time.deltaTime;
             float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / openDuration));
-            transform.position = Vector3.Lerp(closedPosition, OpenPosition, k);
+            transform.position = Vector3.Lerp(from, to, k);
             yield return null;
         }
 
-        transform.position = OpenPosition;
+        transform.position = to;
+        slide = null;
     }
-
-
 }
