@@ -1354,7 +1354,7 @@ Transform:
   m_GameObject: {fileID: 570383116}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 70.630005, y: -43.62, z: -10}
+  m_LocalPosition: {x: 347.4, y: -53.9, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7149,9 +7149,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3472714799297653036, guid: 4f52449c5c12fae4b823d63f4fcea00d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722487474}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4f52449c5c12fae4b823d63f4fcea00d, type: 3}
+--- !u!4 &1351879045 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3472714799297653036, guid: 4f52449c5c12fae4b823d63f4fcea00d, type: 3}
+  m_PrefabInstance: {fileID: 1351879044}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1428591425
 GameObject:
   m_ObjectHideFlags: 0
@@ -7850,6 +7858,76 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1685153897}
   m_CullTransparentMesh: 1
+--- !u!1 &1722487473
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1722487474}
+  - component: {fileID: 1722487475}
+  m_Layer: 0
+  m_Name: RailNetwork_Boss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1722487474
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722487473}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 330, y: -36.09, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1351879045}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1722487475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722487473}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7a81cf8b5a6ff144b722d86b83edcfe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RailNetwork
+  horizontal:
+  - y: -20
+    xMin: -33
+    xMax: 33
+  - y: -14
+    xMin: -33
+    xMax: 33
+  - y: -8.25
+    xMin: -33
+    xMax: 33
+  - y: -2.25
+    xMin: -33
+    xMax: 33
+  vertical:
+  - x: 33
+    yMin: -20
+    yMax: 15
+  - x: -33
+    yMin: -20
+    yMax: 15
+  zone:
+    serializedVersion: 2
+    x: -40
+    y: -25
+    width: 80
+    height: 50
 --- !u!1 &1726191610
 GameObject:
   m_ObjectHideFlags: 0
@@ -8471,11 +8549,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 70.44
+      value: 347.21
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -44.819996
+      value: -55.1
       objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8799,6 +8877,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockedDoor
   openHeight: 10
   openDuration: 2
+  startOpen: 0
 --- !u!61 &1894414465
 BoxCollider2D:
   m_ObjectHideFlags: 0
