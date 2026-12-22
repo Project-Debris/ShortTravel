@@ -7,7 +7,7 @@ public class ElevatorPlatform : MonoBehaviour
     private Rigidbody2D playerRb;
 
     [Header("고유 식별자")]
-    [SerializeField] private string elevatorId;
+    [SerializeField] private string puzzleId;
 
     [Header("이동 지점 설정")]
     [SerializeField] private Transform topPoint;
@@ -20,11 +20,11 @@ public class ElevatorPlatform : MonoBehaviour
     public enum ElevatorState { AtTop, Moving, AtBottom }
     private ElevatorState currentState = ElevatorState.AtTop;
 
-    // 전원 단자 연결 확인 -> 기본값 false
-    // 테스트용으로 true
-    [SerializeField] private bool power = true;
-
     private Coroutine moveCoroutine;
+
+    // puzzleId가 피어있으면 true
+    // 그 밖엔 PuzzleState에서 값 가져오기
+    private bool IsPower => string.IsNullOrEmpty(puzzleId) || PuzzleState.IsSolved(puzzleId);
 
     void Start()
     {
@@ -46,7 +46,7 @@ public class ElevatorPlatform : MonoBehaviour
             {
                 playerRb = collision.gameObject.GetComponent<Rigidbody2D>();
 
-                if (!power) return;
+                if (!IsPower) return;
 
                 // 정지해 있을 때만 출발
                 if (currentState == ElevatorState.AtTop)
@@ -71,7 +71,7 @@ public class ElevatorPlatform : MonoBehaviour
 
     public void CallToFloor(bool toTop)
     {
-        if (!power) return;
+        if (!IsPower) return;
 
         // 해당 층에 멈춰있으면 리턴
         if (toTop && currentState == ElevatorState.AtTop) return;
@@ -111,29 +111,11 @@ public class ElevatorPlatform : MonoBehaviour
 
     public void SaveState()
     {
-        // 0: AtBottom, 1: AtTop
-        int stateValue = (currentState == ElevatorState.AtBottom) ? 1 : 0;
-        PlayerPrefs.SetInt($"{elevatorId}_State", stateValue);
-        PlayerPrefs.SetInt($"{elevatorId}_Power", power ? 1 : 0);
-        PlayerPrefs.Save();
+
     }
 
     public void LoadState()
     {
-        if (moveCoroutine != null) StopCoroutine(moveCoroutine);
 
-        int savedState = PlayerPrefs.GetInt($"{elevatorId}_State", 0);
-        power = PlayerPrefs.GetInt($"{elevatorId}_Power", power ? 1 : 0) == 1;
-
-        if (savedState == 1 && bottomPoint != null)
-        {
-            transform.position = bottomPoint.position;
-            currentState = ElevatorState.AtBottom;
-        }
-        else if (topPoint != null)
-        {
-            transform.position = topPoint.position;
-            currentState = ElevatorState.AtTop;
-        }
     }
 }
