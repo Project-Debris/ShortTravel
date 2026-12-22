@@ -1055,6 +1055,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: puzzleId
+      value: Elevator-room1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: onPowered.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: onPowered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 939019176}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: onPowered.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 939019176}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: onPowered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4033775827551158872, guid: 4014f5b500421412192486b3d726a463, type: 3}
+      propertyPath: onPowered.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 4368939433863010451, guid: 4014f5b500421412192486b3d726a463, type: 3}
       propertyPath: m_Name
       value: PowerTerminal
@@ -1119,6 +1143,11 @@ MonoBehaviour:
   roomLeft: {fileID: 0}
   sideRight: {fileID: 0}
   roomRight: {fileID: 0}
+--- !u!1 &939019176 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8340693905183159577, guid: fe4165bce7fb12c409cf09097b806fb1, type: 3}
+  m_PrefabInstance: {fileID: 1912452630}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1099639753
 GameObject:
   m_ObjectHideFlags: 0
@@ -1496,6 +1525,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 667404333329007411, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
+      propertyPath: testPart
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3511229496010280626, guid: 62ee963d69ba0504cabf0278f234ce83, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15.24
@@ -1803,6 +1836,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4314419530809088625, guid: fe4165bce7fb12c409cf09097b806fb1, type: 3}
+      propertyPath: puzzleId
+      value: Elevator-room1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314419530809088625, guid: fe4165bce7fb12c409cf09097b806fb1, type: 3}
       propertyPath: topPoint
       value: 
       objectReference: {fileID: 1206794302}
@@ -1810,6 +1847,10 @@ PrefabInstance:
       propertyPath: bottomPoint
       value: 
       objectReference: {fileID: 1539270747}
+    - target: {fileID: 4314419530809088625, guid: fe4165bce7fb12c409cf09097b806fb1, type: 3}
+      propertyPath: startAtBottom
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8340693905183159577, guid: fe4165bce7fb12c409cf09097b806fb1, type: 3}
       propertyPath: m_Name
       value: Elevator
