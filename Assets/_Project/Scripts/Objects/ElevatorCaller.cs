@@ -12,9 +12,17 @@ public class NewMonoBehaviourScript : MonoBehaviour, IHittable
     [SerializeField] private bool blocksPin = true;
     public bool BlocksPin => blocksPin;
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (PinContact.TryGetSource(other, out var source))
+        {
+            OnHit(source);
+        }
+    }
+
     public void OnHit(AttackSource source)
     {
-        if (source != AttackSource.Melee) return;
+        if (source != AttackSource.Melee && source != AttackSource.PlayerPin) return;
         if (elevator == null) return;
 
         elevator.CallToFloor(callToTop);
