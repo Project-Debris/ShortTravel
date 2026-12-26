@@ -51,6 +51,8 @@ public class PartSlot : MonoBehaviour
 
     private void Update()
     {
+        if (PauseManager.IsPaused) return;
+
         if (probe != null && probe.Current == DischargeProbe.Phase.Windup && (hit.IsStunned || health.IsDead))
             probe.Cancel();
 

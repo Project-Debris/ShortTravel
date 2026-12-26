@@ -80,7 +80,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnAttackStarted(InputAction.CallbackContext context)
     {
-        if (isAttacking || playerHit.IsStunned || repair.IsRepairing) return;
+        if (PauseManager.IsPaused || isAttacking || playerHit.IsStunned || repair.IsRepairing) return;
         attackCoroutine = StartCoroutine(AttackRoutine());
     }
 
