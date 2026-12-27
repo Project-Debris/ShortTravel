@@ -16,8 +16,8 @@ public class LockedDoor : MonoBehaviour
     private int awakeFrame;
     private Coroutine slide;
 
-
     public bool IsOpen { get; private set; }
+    public bool IsSliding => slide != null;
 
     private void Awake()
     {
