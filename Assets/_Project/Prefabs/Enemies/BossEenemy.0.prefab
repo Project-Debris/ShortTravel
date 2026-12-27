@@ -400,8 +400,8 @@ SpriteRenderer:
   m_Color: {r: 0, g: 0.10866976, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_DrawMode: 1
+  m_Size: {x: 7.5, y: 4.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -472,9 +472,9 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 7.5, y: 4.5}
     adaptiveTilingThreshold: 0.5
-    drawMode: 0
+    drawMode: 1
     adaptiveTiling: 0
   m_AutoTiling: 0
   m_Size: {x: 7.5, y: 4.5}
@@ -635,16 +635,16 @@ MonoBehaviour:
   shape: 1
   boxSize: {x: 1.5, y: 1}
   reach: 3
-  circleDiameter: 2
+  circleDiameter: 3
   targetLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 32832
   wallLayers:
     serializedVersion: 2
     m_Bits: 256
   damage: 20
   knockbackForce: 3
-  windup: 0.15
+  windup: 0.3
   activeTime: 0.1
   recovery: 0.3
   cooldown: 0.55
@@ -673,6 +673,7 @@ MonoBehaviour:
     reboundSpeedRange: {x: 4.25, y: 7.5}
     reboundDecel: 27.5
   aimPause: 0.2
+  turnSpeed: 720
   contactDamage: 20
   contactKnockback: 15
   groggyAt:
@@ -683,6 +684,8 @@ MonoBehaviour:
   summonPoints: []
   summonEvery: 3
   maxSummons: 1
+  speedPerCharge: 0.15
+  brakeDistancePerCharge: 0.25
   defeatId: boss0
   onEngaged:
     m_PersistentCalls:
@@ -694,5 +697,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   onGroggy:
+    m_PersistentCalls:
+      m_Calls: []
+  onDerail:
     m_PersistentCalls:
       m_Calls: []
