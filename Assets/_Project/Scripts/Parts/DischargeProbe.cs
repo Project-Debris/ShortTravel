@@ -9,7 +9,6 @@ public class DischargeProbe : MonoBehaviour
     public enum Shape { FrontBox, TipCircle }
     public enum Phase { Idle, Windup, Active, Recovery }
 
-
     [SerializeField] private float cell = 1.5f;
     [SerializeField] private Shape shape = Shape.FrontBox;
     [SerializeField] private Vector2 boxSize = new Vector2(1.5f, 1f);
@@ -112,19 +111,31 @@ public class DischargeProbe : MonoBehaviour
         if (shape == Shape.FrontBox) Physics2D.OverlapBox(center, size, 0f, filter, hits);
         else Physics2D.OverlapCircle(center, size.x * 0.5f, filter, hits);
 
+        StrikeHits(origin, true);
+        StrikeHits(origin, false);
+    }
+
+    private void StrikeHits(Vector2 origin, bool terminals)
+    {
         foreach (Collider2D col in hits)
         {
             Rigidbody2D rb = col.attachedRigidbody;
             GameObject target = rb != null ? rb.gameObject : col.gameObject;
             if (target == gameObject || struck.Contains(target)) continue;
+            if (target.TryGetComponent(out IDischargeTarget terminal) != terminals) continue;
             if (Physics2D.Linecast(origin, col.ClosestPoint(origin), wallLayers)) continue;
 
             struck.Add(target);
+            if (terminals)
+            {
+                terminal.Discharge();
+                continue;
+            }
+
             Vector2 push = shape == Shape.FrontBox ? dir : (Vector2)target.transform.position - tip;
 
             if (target.TryGetComponent(out EnemyHit enemy)) enemy.TakeHit(damage, push, knockbackForce);
             else if (target.TryGetComponent(out PlayerHit player)) player.TakeHit(damage, push, knockbackForce);
-            else if (target.TryGetComponent(out PowerTerminal terminal)) terminal.Discharge();
         }
     }
 

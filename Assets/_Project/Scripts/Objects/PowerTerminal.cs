@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(Collider2D))]
-public class PowerTerminal : MonoBehaviour
+public class PowerTerminal : MonoBehaviour, IDischargeTarget
 {
-
     [SerializeField] private string puzzleId;
     [SerializeField] private UnityEvent onPowered;
     [SerializeField] private UnityEvent onDischarged;
