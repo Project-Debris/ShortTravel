@@ -22,11 +22,13 @@ public class PowerTerminal : MonoBehaviour, IDischargeTarget
             PuzzleState.MarkSolved(puzzleId);
             PowerOn();
         }
+        Debug.Log("Discharge");
         onDischarged.Invoke();
     }
 
     private void PowerOn()
     {
+        Debug.Log("Power On");
         IsPowered = true;
         onPowered.Invoke();
     }

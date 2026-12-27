@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 3426681954777035660}
   - component: {fileID: 631851191410060206}
   - component: {fileID: -5948088843596716577}
+  - component: {fileID: -7091677268555336047}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -282,7 +283,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9506e8939f1969c40b1fe768958af5cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
-  childSpriteRenderer: {fileID: 0}
   maxSpeed: 7
   acceleration: 35
   deceleration: 25
@@ -462,6 +462,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1463d71c2fdc664479487ea9800ae3aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeath
+--- !u!114 &-7091677268555336047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4277511626649977987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a60fb7e315d309a4897dcd9374612966, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DischargeProbe
+  cell: 1.5
+  shape: 0
+  boxSize: {x: 1.5, y: 1}
+  reach: 1
+  circleDiameter: 1
+  targetLayers:
+    serializedVersion: 2
+    m_Bits: 4096
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 256
+  damage: 20
+  knockbackForce: 3
+  windup: 0.15
+  activeTime: 0.1
+  recovery: 0.3
+  cooldown: 0.55
+  marker: {fileID: 0}
 --- !u!1 &5563618802057494804
 GameObject:
   m_ObjectHideFlags: 0

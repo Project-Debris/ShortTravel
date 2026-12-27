@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class ElevatorPlatform : MonoBehaviour
 {
@@ -7,7 +8,10 @@ public class ElevatorPlatform : MonoBehaviour
     private Rigidbody2D playerRb;
 
     [Header("고유 식별자")]
-    [SerializeField] private string elevatorId;
+    [SerializeField] private string puzzleId;
+
+    [Header("초기 위치 설정")]
+    [SerializeField] private bool startAtBottom = false;
 
     [Header("이동 지점 설정")]
     [SerializeField] private Transform topPoint;
@@ -17,14 +21,14 @@ public class ElevatorPlatform : MonoBehaviour
     [SerializeField] private float speed = 2.5f;
     [SerializeField] private float startDelay = 0.5f;
 
-    public enum ElevatorState { AtTop, Moving, AtBottom }
-    private ElevatorState currentState = ElevatorState.AtTop;
-
-    // 전원 단자 연결 확인 -> 기본값 false
-    // 테스트용으로 true
-    [SerializeField] private bool power = true;
+    public enum PlatformState { AtTop, Moving, AtBottom }
+    private PlatformState currentState = PlatformState.AtTop;
 
     private Coroutine moveCoroutine;
+
+    // puzzleId가 피어있으면 true
+    // 그 밖엔 PuzzleState에서 값 가져오기
+    private bool IsPower => string.IsNullOrEmpty(puzzleId) || PuzzleState.IsSolved(puzzleId);
 
     void Start()
     {
@@ -46,16 +50,16 @@ public class ElevatorPlatform : MonoBehaviour
             {
                 playerRb = collision.gameObject.GetComponent<Rigidbody2D>();
 
-                if (!power) return;
+                if (!IsPower) return;
 
                 // 정지해 있을 때만 출발
-                if (currentState == ElevatorState.AtTop)
+                if (currentState == PlatformState.AtTop)
                 {
-                    StartCoroutine(MoveRoutine(bottomPoint.position, ElevatorState.AtBottom));
+                    MoveToTarget(bottomPoint.position, PlatformState.AtBottom);
                 }
-                else if (currentState == ElevatorState.AtBottom)
+                else if (currentState == PlatformState.AtBottom)
                 {
-                    StartCoroutine(MoveRoutine(topPoint.position, ElevatorState.AtTop));
+                    MoveToTarget(topPoint.position, PlatformState.AtTop);
                 }
             }
         }
@@ -71,29 +75,29 @@ public class ElevatorPlatform : MonoBehaviour
 
     public void CallToFloor(bool toTop)
     {
-        if (!power) return;
+        if (!IsPower) return;
 
+        // 이동 중 호출 시 리턴
+        if (currentState == PlatformState.Moving) return;
         // 해당 층에 멈춰있으면 리턴
-        if (toTop && currentState == ElevatorState.AtTop) return;
-        if (!toTop && currentState == ElevatorState.AtBottom) return;
-
-        if (moveCoroutine != null) StopCoroutine(moveCoroutine);
+        if (toTop && currentState == PlatformState.AtTop) return;
+        if (!toTop && currentState == PlatformState.AtBottom) return;
 
         Vector3 targetPos = toTop ? topPoint.position : bottomPoint.position;
-        ElevatorState arrivalState = toTop ? ElevatorState.AtTop : ElevatorState.AtBottom;
+        PlatformState arrivalState = toTop ? PlatformState.AtTop : PlatformState.AtBottom;
 
         MoveToTarget(targetPos, arrivalState);
     }
 
-    private void MoveToTarget(Vector3 targetPos, ElevatorState arrivalState)
+    private void MoveToTarget(Vector3 targetPos, PlatformState arrivalState)
     {
         if (moveCoroutine != null) StopCoroutine(moveCoroutine);
         moveCoroutine = StartCoroutine(MoveRoutine(targetPos, arrivalState));
     }
 
-    private IEnumerator MoveRoutine(Vector3 targetPos, ElevatorState arrivalState)
+    private IEnumerator MoveRoutine(Vector3 targetPos, PlatformState arrivalState)
     {
-        currentState = ElevatorState.Moving;
+        currentState = PlatformState.Moving;
 
         yield return new WaitForSeconds(startDelay);
 
@@ -107,33 +111,29 @@ public class ElevatorPlatform : MonoBehaviour
         transform.position = targetPos;
         currentState = arrivalState;
         moveCoroutine = null;
+        SaveState();
     }
 
     public void SaveState()
     {
-        // 0: AtBottom, 1: AtTop
-        int stateValue = (currentState == ElevatorState.AtBottom) ? 1 : 0;
-        PlayerPrefs.SetInt($"{elevatorId}_State", stateValue);
-        PlayerPrefs.SetInt($"{elevatorId}_Power", power ? 1 : 0);
-        PlayerPrefs.Save();
+        ElevatorState.SetAtBottom(puzzleId, currentState == PlatformState.AtBottom);
     }
 
     public void LoadState()
     {
         if (moveCoroutine != null) StopCoroutine(moveCoroutine);
 
-        int savedState = PlayerPrefs.GetInt($"{elevatorId}_State", 0);
-        power = PlayerPrefs.GetInt($"{elevatorId}_Power", power ? 1 : 0) == 1;
+        bool isAtBottom = ElevatorState.TryGetAtBottom(puzzleId, out bool saved) ? saved : startAtBottom;
 
-        if (savedState == 1 && bottomPoint != null)
+        if (isAtBottom && bottomPoint != null)
         {
             transform.position = bottomPoint.position;
-            currentState = ElevatorState.AtBottom;
+            currentState = PlatformState.AtBottom;
         }
         else if (topPoint != null)
         {
             transform.position = topPoint.position;
-            currentState = ElevatorState.AtTop;
+            currentState = PlatformState.AtTop;
         }
     }
 }
