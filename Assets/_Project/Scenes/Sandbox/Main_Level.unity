@@ -419,6 +419,7 @@ GameObject:
   - component: {fileID: 41718412}
   - component: {fileID: 41718411}
   - component: {fileID: 41718410}
+  - component: {fileID: 41718413}
   m_Layer: 5
   m_Name: TitleButton
   m_TagString: Untagged
@@ -442,9 +443,9 @@ RectTransform:
   - {fileID: 24027862}
   m_Father: {fileID: 1273180308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -175}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &41718410
@@ -541,6 +542,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 41718408}
   m_CullTransparentMesh: 1
+--- !u!114 &41718413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 41718408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943e36722ee651541a278fe8119c5091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSelectEffect
+  checkMark: {fileID: 1230663419}
 --- !u!1 &88106273
 GameObject:
   m_ObjectHideFlags: 0
@@ -1818,6 +1832,7 @@ GameObject:
   - component: {fileID: 712814225}
   - component: {fileID: 712814224}
   - component: {fileID: 712814223}
+  - component: {fileID: 712814226}
   m_Layer: 5
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -1841,9 +1856,9 @@ RectTransform:
   - {fileID: 1282579802}
   m_Father: {fileID: 1273180308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -15}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &712814223
@@ -1940,6 +1955,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 712814221}
   m_CullTransparentMesh: 1
+--- !u!114 &712814226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712814221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943e36722ee651541a278fe8119c5091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSelectEffect
+  checkMark: {fileID: 827601504}
 --- !u!1 &752807935
 GameObject:
   m_ObjectHideFlags: 0
@@ -6473,6 +6501,7 @@ GameObject:
   - component: {fileID: 947841165}
   - component: {fileID: 947841164}
   - component: {fileID: 947841163}
+  - component: {fileID: 947841166}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -6496,9 +6525,9 @@ RectTransform:
   - {fileID: 2144589221}
   m_Father: {fileID: 1273180308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -95}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &947841163
@@ -6583,6 +6612,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 947841161}
   m_CullTransparentMesh: 1
+--- !u!114 &947841166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947841161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943e36722ee651541a278fe8119c5091, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSelectEffect
+  checkMark: {fileID: 168608263}
 --- !u!1 &982430561
 GameObject:
   m_ObjectHideFlags: 0
@@ -8163,7 +8205,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1426457296
 RectTransform:
   m_ObjectHideFlags: 0

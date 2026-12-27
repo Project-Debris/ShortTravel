@@ -29,11 +29,13 @@ public class PauseManager : MonoBehaviour
     {
         inputActions.UI.Enable();
         inputActions.UI.Pause.performed += OnPausePressed;
+        inputActions.UI.Cancel.performed += OnCancelPressed;
     }
 
     private void OnDisable()
     {
         inputActions.UI.Pause.performed -= OnPausePressed;
+        inputActions.UI.Cancel.performed -= OnCancelPressed;
         inputActions.UI.Disable();
     }
 
@@ -46,6 +48,13 @@ public class PauseManager : MonoBehaviour
     {
         if (IsPaused) Resume();
         else Pause();
+    }
+
+    private void OnCancelPressed(InputAction.CallbackContext context)
+    {
+        if (!IsPaused) return;
+
+        Resume();
     }
 
     public void Pause()
