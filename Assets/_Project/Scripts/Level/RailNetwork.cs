@@ -42,7 +42,7 @@ public class RailNetwork : MonoBehaviour
     public bool TryJunction(float x, float fromY, float toY, out float junctionX)
     {
         Vector2 o = Origin;
-        float low = Mathf.Min(fromY, toY) - o.y - 0.001f, high = Mathf.Max(fromY, toY) - o.y + 0.001f;
+        float low = Mathf.Min(fromY, toY) - o.y + 0.001f, high = Mathf.Max(fromY, toY) - o.y - 0.001f;
         junctionX = 0f;
         float bestDist = float.MaxValue;
 
@@ -58,6 +58,47 @@ public class RailNetwork : MonoBehaviour
         }
 
         return bestDist < float.MaxValue;
+    }
+
+    public bool TryNextRail(float x, float y, float dirY, out float nextY)
+    {
+        Vector2 o = Origin;
+        nextY = y;
+        float bestDist = float.MaxValue;
+
+        foreach (HRail rail in horizontal)
+        {
+            if (x - o.x < rail.xMin || x - o.x > rail.xMax) continue;
+            float dist = (rail.y + o.y - y) * dirY;
+            if (dist < -0.001f || dist >= bestDist) continue;
+
+            bestDist = dist;
+            nextY = rail.y + o.y;
+        }
+
+        return bestDist < float.MaxValue;
+    }
+
+    public bool TryVerticalPoint(Vector2 point, out Vector2 result)
+    {
+        Vector2 o = Origin;
+        HRail h = NearestRail(point);
+        Vector2 onH = new Vector2(Mathf.Clamp(point.x, h.xMin, h.xMax), h.y);
+        float best = Vector2.Distance(point, onH) - 0.01f;
+        bool found = false;
+        result = point;
+
+        foreach (VRail rail in vertical)
+        {
+            Vector2 onV = new Vector2(rail.x + o.x, Mathf.Clamp(point.y, rail.yMin + o.y, rail.yMax + o.y));
+            float dist = Vector2.Distance(point, onV);
+            if (dist >= best) continue;
+
+            best = dist;
+            result = onV;
+            found = true;
+        }
+        return found;
     }
 
     private void OnDrawGizmos()

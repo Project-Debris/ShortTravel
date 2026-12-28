@@ -16,6 +16,7 @@ public class PlayerHit : MonoBehaviour
     [SerializeField] private float stunnedDuration = 0.1f; //경직시간
 
     private bool isInvincible = false;
+    public bool DamageBlocked { get; set; } // 보스전 용도 
     public bool IsStunned { get; private set; } //IsStunned를 Player랑 PlayerAttack스크립트에서 읽어서 true이면 공격및이동 불가하도록(경직) 구현해주세요
 
     private void Awake()
@@ -29,7 +30,7 @@ public class PlayerHit : MonoBehaviour
     public void TakeHit(int damage, Vector2 attackDirection, float knockbackForce)//적의 공격 스크립트에서 호출
     {
         if (health.IsDead) return;
-        if (isInvincible) return;
+        if (isInvincible || DamageBlocked) return; // 보스전 용도 
         health.TakeDamage(damage);
 
         if (playerAttack != null)
