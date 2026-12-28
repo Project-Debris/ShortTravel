@@ -1,4 +1,3 @@
-using UnityEditor.Callbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -86,6 +85,9 @@ public class Player : MonoBehaviour
 
     void Update()
     {
+        // 일시정지 시 정지
+        if (PauseManager.IsPaused) return;
+
         if (!repair.IsRepairing)
         {
             moveInput = inputActions.Player.Move.ReadValue<float>();
@@ -160,7 +162,7 @@ public class Player : MonoBehaviour
 
     private void OnJumpStarted(InputAction.CallbackContext context)
     {
-        if (playerHit.IsStunned || repair.IsRepairing) return;
+        if (PauseManager.IsPaused || playerHit.IsStunned || repair.IsRepairing) return;
 
         isJumping = true;
         jumpBufferCounter = jumpBuffer;
