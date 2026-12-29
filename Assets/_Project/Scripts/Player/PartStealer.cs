@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class PartStealer : MonoBehaviour
@@ -12,12 +13,16 @@ public class PartStealer : MonoBehaviour
     private PlayerAttack playerAttack;
     private PlayerHit playerHit;
     private PartSlot partSlot;
+    private Health health;
     private PlayerInputActions inputActions;
 
     private PartSteal target;
     private bool isHolding;
     public bool IsHolding => isHolding;
     private float holdTimer;
+    public float HoldProgress => isHolding ? Mathf.Clamp01(holdTimer / holdDuration) : 0f;
+
+    public event Action<PartType> PartStolen;
 
     private void Awake()
     {
@@ -25,6 +30,7 @@ public class PartStealer : MonoBehaviour
         playerAttack = GetComponent<PlayerAttack>();
         playerHit = GetComponent<PlayerHit>();
         partSlot = GetComponent<PartSlot>();
+        health = GetComponent<Health>();
         repair = GetComponent<Repair>();
         inputActions = new PlayerInputActions();
     }
@@ -78,6 +84,7 @@ public class PartStealer : MonoBehaviour
         return target == null
             || !target.CanSteal()
             || !inputActions.Player.PartSteal.IsPressed()
+            || health.IsDead
             || player.MoveInput != 0f
             || playerHit.IsStunned;
     }
@@ -85,9 +92,11 @@ public class PartStealer : MonoBehaviour
     private void CompleteSteal()
     {
         isHolding = false;
-        partSlot.Equip(target.PartType, target.MaxUses);
+        PartType stolenPart = target.PartType;
+        partSlot.Equip(stolenPart, target.MaxUses);
         target.CompleteSteal();
         SetTarget(null);
+        PartStolen?.Invoke(stolenPart);
     }
 
     private PartSteal FindNearestCorpse()
