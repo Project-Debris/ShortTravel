@@ -253,7 +253,6 @@ public class TitleMenuController : MonoBehaviour
     private void StartNewGame()
     {
         PlayerPrefs.SetInt("LoadGame", 0);//이번 실행이 새게임이므로 메인 씬 이동하고 기존 데이터 로드하지 않기
-        PlayerPrefs.SetInt("IsFirstSave", 1);//메인씬에서 저장할 때마다 확인: 1이면 기존 데이터를 초기화하기
 
         PlayerPrefs.Save();
 
@@ -265,7 +264,6 @@ public class TitleMenuController : MonoBehaviour
             return;
 
         PlayerPrefs.SetInt("LoadGame", 1);//이번 실행이 이어하기이므로 메인 씬 이동하고 기존 데이터 로드하기
-        PlayerPrefs.SetInt("IsFirstSave", 0);
 
         PlayerPrefs.Save();
 

@@ -9,6 +9,7 @@ public class RepairStation : MonoBehaviour
     public RepairItemManager repairItemManager;
     public Respawn respawn;
     public SpawnPoint spawnPoint;//자식에 둔 스폰포인트 넣기
+    public SaveManager saveManager;
 
     [Header("정비장치 ID")]
     public string stationID;
@@ -54,6 +55,6 @@ public class RepairStation : MonoBehaviour
             RepairStationState.MarkUsed(stationID);
         }
 
-        //진행상태 저장
+        saveManager.Save();
     }
 }
