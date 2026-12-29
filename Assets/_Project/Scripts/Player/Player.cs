@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -40,6 +41,11 @@ public class Player : MonoBehaviour
     [SerializeField] private bool isTouchingCeiling;
 
     private PlayerInputActions inputActions;
+    public bool CanControl => !PauseManager.IsPaused
+                            && (playerHit == null || !playerHit.IsStunned)
+                            && (repair == null || !repair.IsRepairing)
+                            && (health == null || !health.IsDead);
+    public event Action OnJumped;
 
     void Awake()
     {
@@ -186,6 +192,8 @@ public class Player : MonoBehaviour
 
         jumpBufferCounter = 0f;
         coyoteTimeCounter = 0f;
+
+        OnJumped?.Invoke();
     }
 
     // 이동 방향에 맞게 플레이어 방향 수정
