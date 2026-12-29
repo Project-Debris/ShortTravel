@@ -20,6 +20,8 @@ public class RepairItemManager : MonoBehaviour
         playerMove = GetComponent<Player>();
         playerAttack = GetComponent<PlayerAttack>();
         playerHit = GetComponent<PlayerHit>();
+
+        repairItemCount = maxRepairItemCount;
     }
     private void Update()
     {
@@ -28,6 +30,14 @@ public class RepairItemManager : MonoBehaviour
         {
             TryUseRepairItem();
         }
+    }
+    public void Save()
+    {
+        PlayerPrefs.SetInt("RepairItemCount", repairItemCount);
+    }
+    public void Load()
+    {
+        repairItemCount = PlayerPrefs.GetInt("RepairItemCount");
     }
 
     private void TryUseRepairItem()

@@ -14,6 +14,29 @@ public static class PuzzleState
         if (!string.IsNullOrEmpty(id)) solved.Add(id);
     }
 
+    public static void Save()
+    {
+        string data = string.Join(",", solved);
+        PlayerPrefs.SetString("SolvedPuzzles", data);
+    }
+    public static void Load()
+    {
+        solved.Clear();
+
+        string data = PlayerPrefs.GetString("SolvedPuzzles", "");
+
+        if (string.IsNullOrEmpty(data))
+            return;
+
+        string[] ids = data.Split(',');
+
+        foreach (string id in ids)
+        {
+            MarkSolved(id);
+        }
+    }
+
+
     // Enter Play Mode 옵션에서 도메인 리로드를 꺼도 이전 플레이 상태가 남지 않게 한다.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetOnPlay() => solved.Clear();
