@@ -2300,7 +2300,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 65527
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -7347,6 +7347,7 @@ MonoBehaviour:
   repairItemManager: {fileID: 1674469846}
   respawn: {fileID: 1674469842}
   spawnPoint: {fileID: 1597622535}
+  saveManager: {fileID: 0}
   stationID: 0
 --- !u!1 &886162138
 GameObject:
@@ -10833,7 +10834,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
   roomID: 3
-  spawnPosition: {fileID: 796763557}
+  spawnPointID: 
 --- !u!1 &1618141198
 GameObject:
   m_ObjectHideFlags: 0
@@ -10972,7 +10973,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Respawn
   cameraController: {fileID: 0}
   rooms: []
-  respawnPoint: {fileID: 0}
+  spawnPoints: []
+  respawnPointID: 
   respawnRoomID: 0
 --- !u!114 &1674469840
 MonoBehaviour:
