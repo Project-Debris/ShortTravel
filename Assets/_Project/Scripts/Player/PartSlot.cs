@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum PartType { None, Pin, Discharge }
@@ -6,6 +7,11 @@ public class PartSlot : MonoBehaviour
 {
     public PartType CurrentPart { get; private set; }
     public int RemainingUses { get; private set; }
+    public int MaxUses { get; private set; }
+
+    public event Action Changed;
+    public event Action Misfired;
+
     [SerializeField] private PartType testPart = PartType.None;
     [SerializeField] private int testUses = 4;
 
@@ -56,16 +62,21 @@ public class PartSlot : MonoBehaviour
         if (probe != null && probe.Current == DischargeProbe.Phase.Windup && (hit.IsStunned || health.IsDead))
             probe.Cancel();
 
-        if (CurrentPart == PartType.None || RemainingUses <= 0) return;
+        if (CurrentPart == PartType.None) return;
 
         if (input.Player.PartAttack.WasPressedThisFrame() && CanUsePart())
-            UsePart();
+        {
+            if (RemainingUses > 0) UsePart();
+            else if (probe == null || !probe.IsBusy) Misfired?.Invoke();
+        }
     }
 
     public void Equip(PartType part, int maxUses)
     {
         CurrentPart = part;
+        MaxUses = maxUses;
         RemainingUses = maxUses;
+        Changed?.Invoke();
     }
 
     private bool CanUsePart()
@@ -101,7 +112,8 @@ public class PartSlot : MonoBehaviour
     {
         if (RemainingUses <= 0) return;
 
-        if (--RemainingUses == 0) RemovePart();
+        RemainingUses--;
+        Changed?.Invoke();
     }
 
     private Vector2 Facing => sprite.flipX ? Vector2.left : Vector2.right;
@@ -109,6 +121,8 @@ public class PartSlot : MonoBehaviour
     public void RemovePart()
     {
         RemainingUses = 0;
+        MaxUses = 0;
         CurrentPart = PartType.None;
+        Changed?.Invoke();
     }
 }
