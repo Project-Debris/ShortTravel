@@ -5,7 +5,7 @@ using UnityEngine.Events;
 public class HitButton : MonoBehaviour, IHittable
 {
     [Tooltip("방 안에서 고유한 ID. 비우면 방 재진입 시 다시 잠긴다")]
-    [SerializeField] private string puzzleId;
+    [SerializeField] public string puzzleId;
     [SerializeField] private Breakable cover;
 
     [Header("핀 충돌 설정")]
@@ -62,7 +62,7 @@ public class HitButton : MonoBehaviour, IHittable
         flashTimer = flashDuration;
     }
 
-    private void Press()
+    private  void Press()
     {
         IsPressed = true;
         PuzzleState.MarkSolved(puzzleId);

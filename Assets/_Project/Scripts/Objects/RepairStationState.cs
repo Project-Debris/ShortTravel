@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.U2D.IK;
 
 public static class RepairStationState
 {
@@ -17,6 +18,27 @@ public static class RepairStationState
             usedStations.Add(id);
     }
 
+    public static void Save() 
+    {
+        string data = string.Join(",", usedStations);
+        PlayerPrefs.SetString("UsedStations", data);
+    }
+    public static void Load()
+    {
+        usedStations.Clear();
+
+        string data = PlayerPrefs.GetString("UsedStations", "");
+
+        if (string.IsNullOrEmpty(data))
+            return;
+
+        string[] ids = data.Split(',');
+
+        foreach (string id in ids)
+        {
+            usedStations.Add(id);
+        }
+    }
 
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

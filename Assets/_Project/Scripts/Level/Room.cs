@@ -31,7 +31,7 @@ public class Room : MonoBehaviour
         return valid;
     }
 
-    private void Start()
+    private void Awake()
     {
         if (playerStartsInside) Enter();
     }
