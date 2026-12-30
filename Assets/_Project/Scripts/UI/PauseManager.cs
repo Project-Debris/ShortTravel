@@ -46,14 +46,25 @@ public class PauseManager : MonoBehaviour
 
     private void OnPausePressed(InputAction.CallbackContext context)
     {
+        if (MapManager.IsMapLocked)
+        {
+            MapManager.Instance?.CloseMap();
+            return;
+        }
+
         if (IsPaused) Resume();
         else Pause();
     }
 
     private void OnCancelPressed(InputAction.CallbackContext context)
     {
-        if (!IsPaused) return;
+        if (MapManager.IsMapLocked)
+        {
+            MapManager.Instance?.CloseMap();
+            return;
+        }
 
+        if (!IsPaused) return;
         Resume();
     }
 

@@ -41,7 +41,7 @@ public class Player : MonoBehaviour
     [SerializeField] private bool isTouchingCeiling;
 
     private PlayerInputActions inputActions;
-    public bool CanControl => !PauseManager.IsPaused
+    public bool CanControl => !PauseManager.IsPaused && !MapManager.IsMapLocked
                             && (playerHit == null || !playerHit.IsStunned)
                             && (repair == null || !repair.IsRepairing)
                             && (health == null || !health.IsDead);
@@ -92,7 +92,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         // 일시정지 시 정지
-        if (PauseManager.IsPaused) return;
+        if (PauseManager.IsPaused || MapManager.IsMapLocked) return;
 
         if (!repair.IsRepairing)
         {
@@ -168,7 +168,7 @@ public class Player : MonoBehaviour
 
     private void OnJumpStarted(InputAction.CallbackContext context)
     {
-        if (PauseManager.IsPaused || playerHit.IsStunned || repair.IsRepairing) return;
+        if (PauseManager.IsPaused || MapManager.IsMapLocked || playerHit.IsStunned || repair.IsRepairing) return;
 
         isJumping = true;
         jumpBufferCounter = jumpBuffer;
