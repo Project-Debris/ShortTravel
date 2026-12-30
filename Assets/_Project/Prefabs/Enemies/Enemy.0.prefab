@@ -492,7 +492,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartSteal
   partType: 1
-  maxUses: 3
+  maxUses: 6
   deathTransitionDuration: 0.5
   deadTint: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   glow: {fileID: 8405334006449793605}

@@ -153,4 +153,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   elevator: {fileID: 0}
   callToTop: 1
-  blocksPin: 1
+  blocksPin: 0

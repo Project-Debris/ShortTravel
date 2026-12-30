@@ -32,6 +32,17 @@ public class PlayerDeath : MonoBehaviour
         respawn.RespawnPlayer();
         playerHealth.HealToMax();
         playerHealth.Revive();
+
+        // 부활시, 다시 움직일 수 있도록 코드 추가
+        Player player = GetComponent<Player>();
+        PlayerAttack attack = GetComponent<PlayerAttack>();
+
+        player.enabled = false;
+        player.enabled = true;
+
+        attack.enabled = false;
+        attack.enabled = true;
+
         partSlot.RemovePart();
         repairItemManager.AddMaxItems();
     }

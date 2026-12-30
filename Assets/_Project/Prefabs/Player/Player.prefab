@@ -449,7 +449,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Respawn
   cameraController: {fileID: 0}
   rooms: []
-  respawnPoint: {fileID: 0}
+  spawnPoints: []
+  respawnPointID: 
   respawnRoomID: 0
 --- !u!114 &-5948088843596716577
 MonoBehaviour:
@@ -482,7 +483,7 @@ MonoBehaviour:
   circleDiameter: 1
   targetLayers:
     serializedVersion: 2
-    m_Bits: 4096
+    m_Bits: 36992
   wallLayers:
     serializedVersion: 2
     m_Bits: 256
