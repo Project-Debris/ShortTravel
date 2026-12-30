@@ -153,7 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
   puzzleId: 
   meleeHitsToBreak: 3
-  pinHitsToBreak: 0
+  pinHitsToBreak: 2
   damagedColor: {r: 1, g: 0.4198113, b: 0.4198113, a: 1}
   flashColor: {r: 1, g: 0.1273585, b: 0.1273585, a: 1}
   flashDuration: 0.08
